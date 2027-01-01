@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /blog/archive?*
+Disallow: /blog/archive/*?*
 Allow: /
 
 Sitemap: https://about.reesuke.com/sitemap.xml

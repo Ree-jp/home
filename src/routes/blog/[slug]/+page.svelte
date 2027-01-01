@@ -1,5 +1,6 @@
 <script lang="ts">
   import Badge from '$lib/components/Badge.svelte';
+  import Seo from '$lib/components/Seo.svelte';
   import ImageWithFallback from '$lib/components/ImageWithFallback.svelte';
   import { page } from '$app/state';
   import { goto } from '$app/navigation';
@@ -31,8 +32,27 @@
   }
 </script>
 
+<Seo
+  title="{post.title} | reesuke"
+  description={post.excerpt}
+  type="article"
+  image={post.image}
+  largeImage
+  jsonLd={post.isPasswordProtected
+    ? undefined
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.excerpt,
+        image: new URL(post.image, 'https://about.reesuke.com').href,
+        datePublished: post.date,
+        mainEntityOfPage: `https://about.reesuke.com/blog/${post.slug}`,
+        author: { '@type': 'Person', name: 'reesuke', url: 'https://about.reesuke.com/' }
+      }}
+/>
+
 <svelte:head>
-  <title>{post.title} | reesuke</title>
   {#if post.isPasswordProtected}
     <meta name="robots" content="noindex,follow" />
   {/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Seo from '$lib/components/Seo.svelte';
   import Badge from '$lib/components/Badge.svelte';
   import ImageWithFallback from '$lib/components/ImageWithFallback.svelte';
   import type { Post } from '$lib/content.server';
@@ -14,9 +15,7 @@
   let rest = $derived(posts.filter((p) => p !== featured));
 </script>
 
-<svelte:head>
-  <title>Blog | reesuke</title>
-</svelte:head>
+<Seo title="Blog | reesuke" description="reesukeのブログ。開発の記録やハッカソン参加記、技術的な学びなどを綴っています。" />
 
 <div class="relative max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16 pt-[60px] pb-20">
   <div class="flex items-center justify-between mb-10">

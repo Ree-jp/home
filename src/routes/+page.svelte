@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Seo from '$lib/components/Seo.svelte';
   import Mail from '@lucide/svelte/icons/mail';
   import BookOpen from '@lucide/svelte/icons/book-open';
   import ExternalLink from '@lucide/svelte/icons/external-link';
@@ -13,9 +14,18 @@
 </script>
 
 <svelte:window bind:scrollY />
-<svelte:head>
-  <title>reesuke</title>
-</svelte:head>
+<Seo
+  title="reesuke"
+  description="reesukeのポートフォリオサイト。Minecraftサーバー運営をきっかけにエンジニアの世界へ。ハッカソンやコミュニティ活動、開発プロジェクト、職務経歴を紹介しています。"
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'reesuke',
+    url: 'https://about.reesuke.com/',
+    image: 'https://about.reesuke.com/images/icon.webp',
+    sameAs: ['https://github.com/ree-jp', 'https://x.com/reesuke_']
+  }}
+/>
 
 <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16">
   <!-- Hero -->
